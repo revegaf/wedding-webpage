@@ -4700,7 +4700,7 @@ input, select, textarea {
 			position: absolute;
 			top: 70%;
 			left: 0;
-			min-width: 120px;
+			min-width: 150px;
 			margin: 0;
 			padding: 0 0;
 			list-style: none;
