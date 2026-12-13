@@ -4,6 +4,8 @@ function setLanguage(lang) {
     if (!text) return;
     if (el.tagName === "INPUT") {
       el.value = text;
+    } else if (el.hasAttribute("placeholder")) {
+      el.placeholder = text;
     } else {
       el.textContent = text;
     }

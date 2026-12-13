@@ -43,13 +43,17 @@
 					<div id="main">
 
 					<!-- Form -->
-						<h2 data-en="Food requirements registry" data-es="Registro de requerimientos alimenticios">Food requirements registry</h2>
+						<h2 data-en="Food requirements registry" 
+							data-es="Registro de requerimientos alimenticios">Food requirements registry</h2>
 						<a href="#" class="image fit"><img src="../images/silverware.webp" alt="" /></a>
 
 						<form method="post" action="#">
 							<div class="row gtr-uniform">
 								<div class="col-6 col-12-xsmall">
-									<input type="text" name="demo-name" id="demo-name" value="" placeholder="Name" />
+									<input type="text" name="demo-name" id="demo-name" value=""
+										placeholder="Name"
+										data-en="Name"
+										data-es="Nombre" />
 								</div>
 								<div class="col-6 col-12-xsmall">
 									<input type="email" name="demo-email" id="demo-email" value="" placeholder="Email" />
@@ -57,26 +61,30 @@
 								<!-- Break -->
 								<div class="col-12">
 									<select name="demo-category" id="demo-category">
-										<option value="">- Category -</option>
-										<option value="1">Allergy</option>
-										<option value="2">Religion</option>
-										<option value="3">Lifestyle</option>
-										<option value="4">Other</option>
+										<option value="" data-en="Category" data-es="Categoría">- Category -</option>
+										<option value="1" data-en="Allergy" data-es="Alergia">Allergy</option>
+										<option value="2" data-en="Religion" data-es="Religión">Religion</option>
+										<option value="3" data-en="Lifestyle" data-es="Estilo de vida">Lifestyle</option>
+										<option value="4" data-en="Other" data-es="Otro">Other</option>
 									</select>
 								</div>
 								<!-- Break -->
 								<div class="col-6 col-12-small">
 									<input type="checkbox" id="demo-copy" name="demo-copy">
-									<label for="demo-copy">Email me a copy</label>
+									<label for="demo-copy" data-en="Email me a copy" data-es="Enviar copia por email">Email me a copy</label>
 								</div>
 								<!-- Break -->
 								<div class="col-12">
-									<textarea name="demo-message" id="demo-message" placeholder="Enter requirement" rows="6"></textarea>
+									<textarea name="demo-message" id="demo-message"
+										placeholder="Enter requirement"
+										data-en="Enter requirement"
+										data-es="Escriba el requerimiento"
+										rows="6"></textarea>
 								</div>
 								<!-- Break -->
 								<div class="col-12">
 									<ul class="actions">
-										<li><input type="submit" value="Send" class="primary" /></li>
+										<li><input type="submit" value="Send" class="primary" data-en="Send" data-es="Enviar" /></li>
 										<li><input type="reset" value="Reset" /></li>
 									</ul>
 								</div>
