@@ -30,8 +30,8 @@
 							<li class="active"><a href="../english/generic.html" data-en="General questions" data-es="Información general">General questions</a></li>
 							<li><a href="../english/elements.html" data-en="Elements Reference" data-es="Referencias">Elements Reference</a></li>
 							<li class="dropdown">
-								<a href="javascript:void(0)">Language</a>
-								<ul class="dropdown-menu">
+								<a href="javascript:void(0)" data-en="Language" data-es="Idioma">Language</a>
+								<ul class="dropdown-menu" id="langMenu">
 									<li><a href="javascript:void(0)" data-lang="es">Español</a></li>
 									<li><a href="javascript:void(0)" data-lang="en">English</a></li>
 								</ul>
@@ -43,7 +43,7 @@
 					<div id="main">
 
 					<!-- Form -->
-						<h2>Food requirements registry</h2>
+						<h2 data-en="Food requirements registry" data-es="Registro de requerimientos alimenticios">Food requirements registry</h2>
 						<a href="#" class="image fit"><img src="../images/silverware.webp" alt="" /></a>
 
 						<form method="post" action="#">
@@ -88,45 +88,45 @@
 					</div>
 
 				<!-- Footer -->
-					<footer id="footer">
-						<section>
-							<form method="post" action="#">
-								<div class="fields">
-									<div class="field">
-										<label for="name">Name</label>
-										<input type="text" name="name" id="name" />
-									</div>
-									<div class="field">
-										<label for="email">Email</label>
-										<input type="text" name="email" id="email" />
-									</div>
-									<div class="field">
-										<label for="message">Message</label>
-										<textarea name="message" id="message" rows="3"></textarea>
-									</div>
+				<footer id="footer">
+					<section>
+						<form method="post" action="#">
+							<div class="fields">
+								<div class="field">
+									<label for="name" data-en="Name" data-es="Nombre">Name</label>
+									<input type="text" name="name" id="name" />
 								</div>
-								<ul class="actions">
-									<li><input type="submit" value="Send Message" /></li>
-								</ul>
-							</form>
+								<div class="field">
+									<label for="email" data-en="Email" data-es="Correo">Email</label>
+									<input type="text" name="email" id="email" />
+								</div>
+								<div class="field">
+									<label for="message" data-en="Message" data-es="Mensaje">Message</label>
+									<textarea name="message" id="message" rows="3"></textarea>
+								</div>
+							</div>
+							<ul class="actions">
+								<li><input type="submit" value="Send" data-en="Send" data-es="Enviar" /></li>
+							</ul>
+						</form>
+					</section>
+					<section class="split contact">
+						<section class="alt">
+							<h3 data-en="Address" data-es="Dirección">Address</h3>
+							<p>1234 Castillo de Santa Cecilia<br />
+							Guanajuato, Gto. 00000-0000</p>
 						</section>
-						<section class="split contact">
-							<section class="alt">
-								<h3>Address</h3>
-								<p>1234 Castillo de Santa Cecilia<br />
-								Guanajuato, Gto. 00000-0000</p>
-							</section>
-							<section>
-								<h3>Phone</h3>
-								<p><a href="#">(449) 198-6466 <br />
-								(477) 276-9157</a></p>
-							</section>
-							<section>
-								<h3>Email</h3>
-								<p><a href="#">reginaydaniel@placeholder.tbd</a></p>
-							</section>
+						<section>
+							<h3 data-en="Phone" data-es="Teléfono">Phone</h3>
+							<p><a href="#">(449) 198-6466 <br />
+							(477) 276-9157</a></p>
 						</section>
-					</footer>
+						<section>
+							<h3 data-en="Email" data-es="Correo" >Email</h3>
+							<p><a href="#">reginaydaniel@placeholder.tbd</a></p>
+						</section>
+					</section>
+				</footer>
 
 			</div>
 
