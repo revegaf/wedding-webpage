@@ -1,3 +1,62 @@
+function getCurrentFolder() {
+  const path = decodeURIComponent(window.location.pathname).toLowerCase();
+  if (path.includes("/spanish/")) return "spanish";
+  if (path.includes("/english/")) return "english";
+  if (path.includes("/data collection/") || path.includes("/data-collection/")) {
+    return "data-collection";
+  }
+  return null;
+}
+
+function resolveActiveLang() {
+  const folder = getCurrentFolder();
+  if (folder === "spanish") return "es";
+  if (folder === "english") return "en";
+
+  // data-collection (or any neutral folder) follows the active stored/document language
+  return localStorage.getItem("lang") || document.documentElement.lang || "en";
+}
+
+function getSiblingPageHref(targetLang, filename) {
+  const targetFolder = targetLang === "es" ? "spanish" : "english";
+  const currentFolder = getCurrentFolder();
+
+  if (currentFolder === targetFolder) return filename;
+  return "../" + targetFolder + "/" + filename;
+}
+
+function rewriteNavLinks(lang) {
+  const currentFolder = getCurrentFolder();
+  const targetFolder = lang === "es" ? "spanish" : "english";
+
+  document.querySelectorAll("a[href]").forEach(function (link) {
+    if (link.closest(".dropdown-menu") || link.closest("#langMenu")) return;
+    if (link.classList.contains("no-localize")) return;
+
+    const href = link.getAttribute("href");
+    if (
+      !href ||
+      href.startsWith("#") ||
+      href.startsWith("javascript:") ||
+      href.startsWith("http") ||
+      href.startsWith("mailto:")
+    ) {
+      return;
+    }
+
+    const cleanPath = href.split("?")[0].split("#")[0];
+    const filename = cleanPath.split("/").pop();
+    if (!filename || !filename.endsWith(".html")) return;
+
+    const newHref =
+      currentFolder === targetFolder
+        ? filename
+        : "../" + targetFolder + "/" + filename;
+
+    link.setAttribute("href", newHref);
+  });
+}
+
 function setLanguage(lang) {
   document.querySelectorAll("[data-en]").forEach(function (el) {
     var text = el.getAttribute("data-" + lang);
@@ -13,72 +72,45 @@ function setLanguage(lang) {
 
   document.documentElement.lang = lang;
   localStorage.setItem("lang", lang);
+  rewriteNavLinks(lang);
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll("#langMenu a").forEach(function (link) {
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
-      setLanguage(link.dataset.lang);
-    });
-  });
+  const activeLang = resolveActiveLang();
+  setLanguage(activeLang);
 
-  setLanguage(localStorage.getItem("lang") || "en");
-});
-
-function getActiveLang() {
-  const pathLang = window.location.pathname.includes("/spanish/") ? "es" : null;
-  return (
-    pathLang ||
-    document.documentElement.lang ||
-    localStorage.getItem("lang") ||
-    "en"
-  );
-}
-
-function getLocalizedHref(href, lang) {
-  if (
-    !href ||
-    href.startsWith("#") ||
-    href.startsWith("javascript:") ||
-    href.startsWith("http") ||
-    href.startsWith("mailto:")
-  ) {
-    return href;
-  }
-
-  if (lang === "es") {
-    return href.startsWith("../spanish/")
-      ? href
-      : "../spanish/" + href.replace(/^(\.\/|\/)/, "");
-  }
-
-  return href.replace("../spanish/", "../");
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  const lang = getActiveLang();
-
-  // Existing language switcher listeners (supporting both #langMenu and .dropdown-menu)
   document
-    .querySelectorAll("#langMenu a, .dropdown-menu a[data-lang]")
+    .querySelectorAll("#langMenu a, .dropdown-menu a")
     .forEach(function (link) {
       link.addEventListener("click", function (e) {
-        e.preventDefault();
-        setLanguage(link.dataset.lang);
+        const rawHref = (link.getAttribute("href") || "").trim();
+        const label = link.textContent.trim().toLowerCase();
+        const targetLang =
+          link.dataset.lang ||
+          (label.includes("espa") || rawHref.includes("/spanish/") ? "es" : "en");
+
+        localStorage.setItem("lang", targetLang);
+
+        const currentFolder = getCurrentFolder();
+        const currentFile =
+          decodeURIComponent(window.location.pathname).split("/").pop() ||
+          "index.html";
+
+        // If inside a forced folder and switching to the other language, move to the sibling folder
+        if (
+          (currentFolder === "spanish" && targetLang === "en") ||
+          (currentFolder === "english" && targetLang === "es")
+        ) {
+          e.preventDefault();
+          window.location.href = getSiblingPageHref(targetLang, currentFile);
+          return;
+        }
+
+        // Inside data-collection (or neutral pages), update in place and rewrite links
+        setLanguage(targetLang);
+        if (!rawHref || rawHref === "#" || rawHref.startsWith("javascript:")) {
+          e.preventDefault();
+        }
       });
     });
-
-  // Rewrite content/nav links, skipping language switcher items
-  document.querySelectorAll("a[href]").forEach(function (link) {
-    if (link.closest(".dropdown-menu") || link.closest("#langMenu")) return;
-
-    const originalHref = link.getAttribute("href");
-    const localizedHref = getLocalizedHref(originalHref, lang);
-    if (localizedHref && localizedHref !== originalHref) {
-      link.setAttribute("href", localizedHref);
-    }
-  });
-
-  setLanguage(lang);
 });
