@@ -26,35 +26,43 @@ function getSiblingPageHref(targetLang, filename) {
 }
 
 function rewriteNavLinks(lang) {
-  const currentFolder = getCurrentFolder();
-  const targetFolder = lang === "es" ? "spanish" : "english";
+	const currentFolder = getCurrentFolder();
+	const targetFolder = lang === "es" ? "spanish" : "english";
 
-  document.querySelectorAll("a[href]").forEach(function (link) {
-    if (link.closest(".dropdown-menu") || link.closest("#langMenu")) return;
-    if (link.classList.contains("no-localize")) return;
+	document.querySelectorAll("a[href]").forEach(function (link) {
+		if (link.closest(".dropdown-menu") || link.closest("#langMenu")) return;
+		if (link.classList.contains("no-localize")) return;
 
-    const href = link.getAttribute("href");
-    if (
-      !href ||
-      href.startsWith("#") ||
-      href.startsWith("javascript:") ||
-      href.startsWith("http") ||
-      href.startsWith("mailto:")
-    ) {
-      return;
-    }
+		const href = link.getAttribute("href");
+		if (
+			!href ||
+			href.startsWith("#") ||
+			href.startsWith("javascript:") ||
+			href.startsWith("http") ||
+			href.startsWith("mailto:")
+		) {
+			return;
+		}
 
-    const cleanPath = href.split("?")[0].split("#")[0];
-    const filename = cleanPath.split("/").pop();
-    if (!filename || !filename.endsWith(".html")) return;
+		const normalizedHref = decodeURIComponent(href).toLowerCase();
+		if (
+			normalizedHref.includes("data-collection/") ||
+			normalizedHref.includes("data collection/")
+		) {
+			return;
+		}
 
-    const newHref =
-      currentFolder === targetFolder
-        ? filename
-        : "../" + targetFolder + "/" + filename;
+		const cleanPath = href.split("?")[0].split("#")[0];
+		const filename = cleanPath.split("/").pop();
+		if (!filename || !filename.endsWith(".html")) return;
 
-    link.setAttribute("href", newHref);
-  });
+		const newHref =
+			currentFolder === targetFolder
+				? filename
+				: "../" + targetFolder + "/" + filename;
+
+		link.setAttribute("href", newHref);
+	});
 }
 
 function setLanguage(lang) {
