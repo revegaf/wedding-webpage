@@ -4845,3 +4845,8 @@ input, select, textarea {
 			border-top: 0;
 		}
 	}
+
+	.checklist-items label:has(input:disabled) {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
