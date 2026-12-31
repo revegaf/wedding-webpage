@@ -117,7 +117,7 @@
 									<tbody>
 										<tr>
 											<td>
-                                                <input type="checkbox" id="attendance" name="attendance">
+                                                <input type="checkbox" id="attendance" name="attendance" data-controls-checklist>
 										        <label for="attendance"></label>
                                             </td>
 											<td data-en="I will be attending"
@@ -171,14 +171,25 @@
 						</div>
 						<!-- Break -->
 						<div class="col-6 col-12-small">
-							<input type="checkbox" id="demo-copy" name="demo-copy">
-							<label for="demo-copy" data-en="Email me a copy" data-es="Enviar copia por email">Email me a copy</label>
+							<input type="checkbox" id="email-me" name="email-me" data-gates-submit>
+							<label for="email-me"
+								data-en="Email me updates about the wedding."
+								data-es="Enviarme actualizaciones sobre la boda por email."
+								>Email me updates.</label>
 						</div>
 						<!-- Break -->
 						<div class="col-12">
 							<ul class="actions">
-								<li><input type="submit" value="Send" class="primary" data-en="Send" data-es="Enviar" /></li>
-								<li><input type="reset" value="Reset" /></li>
+								<li><input type="submit"
+									value="Send"
+									class="primary"
+									data-en="Send"
+									data-es="Enviar" disabled />
+								</li>
+								<li>
+									<input type="reset"
+									value="Reset" />
+								</li>
 							</ul>
 						</div>
 					</div>
