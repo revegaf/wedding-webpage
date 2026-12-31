@@ -34,3 +34,31 @@ document.addEventListener("DOMContentLoaded", function () {
 		form.addEventListener("reset", () => setTimeout(syncSubmit, 0));
 	});
 });
+
+const emailInput = document.getElementById("demo-email");
+const phoneInput = document.getElementById("demo-phone");
+const contactForm = emailInput ? emailInput.closest("form") : null;
+
+if (emailInput && phoneInput && contactForm) {
+	const msg =
+		document.documentElement.lang === "es"
+			? "Ingresa un correo electrónico o un número de teléfono."
+			: "Please enter an email address or a phone number.";
+
+	function syncContactRequirement() {
+		const hasEmail = emailInput.value.trim().length > 0;
+		const hasPhone = phoneInput.value.trim().length > 0;
+		const isSatisfied = hasEmail || hasPhone;
+
+		emailInput.setCustomValidity(isSatisfied ? "" : msg);
+		phoneInput.setCustomValidity(isSatisfied ? "" : msg);
+	}
+
+	syncContactRequirement();
+	emailInput.addEventListener("input", syncContactRequirement);
+	phoneInput.addEventListener("input", syncContactRequirement);
+
+	contactForm.addEventListener("reset", function () {
+		setTimeout(syncContactRequirement, 0);
+	});
+}
