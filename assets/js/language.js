@@ -69,14 +69,20 @@ function setLanguage(lang) {
   document.querySelectorAll("[data-en]").forEach(function (el) {
     var text = el.getAttribute("data-" + lang);
     if (!text) return;
-    if (el.tagName === "INPUT") {
-      el.value = text;
-    } else if (el.hasAttribute("placeholder")) {
+
+    if (el.hasAttribute("placeholder")) {
       el.placeholder = text;
+    } else if (
+      el.tagName === "INPUT" &&
+      (el.type === "submit" || el.type === "reset" || el.type === "button")
+    ) {
+      el.value = text;
+    } else if (el.dataset.html === "true") {
+      el.innerHTML = text;
     } else {
       el.textContent = text;
     }
-  });
+  }); // <-- 1. closes forEach inside setLanguage
 
   document.documentElement.lang = lang;
   localStorage.setItem("lang", lang);
@@ -104,7 +110,6 @@ document.addEventListener("DOMContentLoaded", function () {
           decodeURIComponent(window.location.pathname).split("/").pop() ||
           "index.html";
 
-        // If inside a forced folder and switching to the other language, move to the sibling folder
         if (
           (currentFolder === "spanish" && targetLang === "en") ||
           (currentFolder === "english" && targetLang === "es")
@@ -114,7 +119,6 @@ document.addEventListener("DOMContentLoaded", function () {
           return;
         }
 
-        // Inside data-collection (or neutral pages), update in place and rewrite links
         setLanguage(targetLang);
         if (!rawHref || rawHref === "#" || rawHref.startsWith("javascript:")) {
           e.preventDefault();
