@@ -13,56 +13,29 @@ function resolveActiveLang() {
   if (folder === "spanish") return "es";
   if (folder === "english") return "en";
 
-  // data-collection (or any neutral folder) follows the active stored/document language
   return localStorage.getItem("lang") || document.documentElement.lang || "en";
 }
 
-function getSiblingPageHref(targetLang, filename) {
-  const targetFolder = targetLang === "es" ? "spanish" : "english";
-  const currentFolder = getCurrentFolder();
-
-  if (currentFolder === targetFolder) return filename;
-  return "../" + targetFolder + "/" + filename;
+function getRelativePathInsideLangFolder() {
+  const decoded = decodeURIComponent(window.location.pathname);
+  const match = decoded.match(/\/(?:english|spanish)\/(.+)$/i);
+  return match ? match[1] : decoded.split("/").pop() || "index.html";
 }
 
-function rewriteNavLinks(lang) {
-	const currentFolder = getCurrentFolder();
-	const targetFolder = lang === "es" ? "spanish" : "english";
+function getSiblingPageHref(targetLang) {
+  const targetFolder = targetLang === "es" ? "spanish" : "english";
+  const currentFolder = getCurrentFolder();
+  const relPath = getRelativePathInsideLangFolder();
 
-	document.querySelectorAll("a[href]").forEach(function (link) {
-		if (link.closest(".dropdown-menu") || link.closest("#langMenu")) return;
-		if (link.classList.contains("no-localize")) return;
+  if (currentFolder === targetFolder) {
+    return window.location.pathname;
+  }
 
-		const href = link.getAttribute("href");
-		if (
-			!href ||
-			href.startsWith("#") ||
-			href.startsWith("javascript:") ||
-			href.startsWith("http") ||
-			href.startsWith("mailto:")
-		) {
-			return;
-		}
+  if (currentFolder === "english" || currentFolder === "spanish") {
+    return "../" + targetFolder + "/" + relPath;
+  }
 
-		const normalizedHref = decodeURIComponent(href).toLowerCase();
-		if (
-			normalizedHref.includes("data-collection/") ||
-			normalizedHref.includes("data collection/")
-		) {
-			return;
-		}
-
-		const cleanPath = href.split("?")[0].split("#")[0];
-		const filename = cleanPath.split("/").pop();
-		if (!filename || !filename.endsWith(".html")) return;
-
-		const newHref =
-			currentFolder === targetFolder
-				? filename
-				: "../" + targetFolder + "/" + filename;
-
-		link.setAttribute("href", newHref);
-	});
+  return "../" + targetFolder + "/index.html";
 }
 
 function setLanguage(lang) {
@@ -82,7 +55,7 @@ function setLanguage(lang) {
     } else {
       el.textContent = text;
     }
-  }); // <-- 1. closes forEach inside setLanguage
+  });
 
   document.documentElement.lang = lang;
   localStorage.setItem("lang", lang);
