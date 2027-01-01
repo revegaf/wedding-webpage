@@ -83,7 +83,7 @@
 				<!-- Form -->
 				<form method="post" action="#">
 					<div class="row gtr-uniform">
-						<div class="col-6 col-12-xsmall"> 
+						<div class="col-12 col-12-xsmall"> 
 							<input type="text"
 								name="demo-name"
 								id="demo-name"
@@ -99,7 +99,16 @@
 								value=""
 								placeholder="Email" />
 						</div>
-						<a href="#" class="image fit"><img src="../images/pic04.jpg" alt="" /></a>
+						<div class="col-6 col-12-xsmall"> 
+							<input type="text"
+								name="demo-phone"
+								id="demo-phone"
+								value=""
+								placeholder="Phone number"
+								data-en="Phone number"
+								data-es="Celular" />
+						</div>
+						<a href="#" class="image fit"><img src="../images/invitation_placeholder.webp" alt="" /></a>
 
 						<!-- Break -->
 						<div class="col-12">
@@ -117,7 +126,7 @@
 									<tbody>
 										<tr>
 											<td>
-                                                <input type="checkbox" id="attendance" name="attendance" checked>
+                                                <input type="checkbox" id="attendance" name="attendance" data-controls-checklist>
 										        <label for="attendance"></label>
                                             </td>
 											<td data-en="I will be attending"
@@ -125,27 +134,38 @@
 										</tr>
 										<tr>
 											<td>
-                                                <input type="checkbox" id="plus-one" name="plus-one">
+                                                <input type="checkbox" id="plus-one" name="plus-one" disabled>
 										        <label for="plus-one"></label>
 											</td>
 											<td 
-												data-en="I will be bringing a plus one (+18) (add their name in Extra Comments section)."
+												data-en="Bringing a plus one (+18) (add their name in Extra Comments section)."
 												data-es="Llevaré a alguien más (+18) (Agregar su nombre en la sección de comentarios adicionales)">
-											I will be bringing a plus one (+18) (add their name in Extra Comments section).</td>
+											Bringing a plus one (+18) (add their name in Extra Comments section).</td>
 										</tr>
 										<tr>
 											<td>
-	                                            <input type="checkbox" id="food-req" name="food-req">
+	                                            <input type="checkbox" id="food-req" name="food-req" disabled>
 										        <label for="food-req"></label>
 											</td>
-											<td data-en="I have special diet requirements." data-es="">I have special diet requirements. </td>
+											<td data-en="I have special diet requirements." 
+												data-es="Tengo restricciones de dieta.">I have special diet requirements.</td>
 										</tr>
 										<tr>
 											<td>
-			                                    <input type="checkbox" id="child" name="child">
+			                                    <input type="checkbox" id="child" name="child" disabled>
 										        <label for="child"></label>
 											</td>
-											<td data-en="I have a child/children" data-es="Tengo hijo(s)">I have a child/children</td>
+											<td data-en="I have a child/children and nowhere to leave them for the wedding." 
+												data-es="Tengo hijo(s) y no tengo dónde dejarlo(s) el día de la boda."
+												>I have a child/children and nowhere to leave them for the wedding.</td>
+										</tr>
+										<tr>
+											<td>
+			                                    <input type="checkbox" id="hotel" name="hotel" disabled>
+										        <label for="hotel"></label>
+											</td>
+											<td data-en="I need hotel info." 
+												data-es="Necesito información sobre el hotel.">I need hotel info.</td>
 										</tr>
 									</tbody>
 								</table>
@@ -153,7 +173,7 @@
 						</div>
 						<!-- Break -->
 						<div class="col-12">
-							<textarea name="demo-message" id="demo-message"
+							<textarea name="comment-RSVP" id="comment-RSVP"
 								placeholder="Extra comments"
 								data-en="Extra comments"
 								data-es="Comentarios adicionales"
@@ -161,14 +181,27 @@
 						</div>
 						<!-- Break -->
 						<div class="col-6 col-12-small">
-							<input type="checkbox" id="demo-copy" name="demo-copy">
-							<label for="demo-copy" data-en="Email me a copy" data-es="Enviar copia por email">Email me a copy</label>
+							<input type="checkbox" id="message-me" name="message-me" data-gates-submit>
+							<label for="message-me"
+								data-en="Send me updates about the wedding."
+								data-es="Enviarme actualizaciones sobre la boda."
+								>Send me updates about the wedding.</label>
 						</div>
 						<!-- Break -->
 						<div class="col-12">
 							<ul class="actions">
-								<li><input type="submit" value="Send" class="primary" data-en="Send" data-es="Enviar" /></li>
-								<li><input type="reset" value="Reset" /></li>
+								<li><input type="submit"
+									value="Send"
+									class="primary"
+									data-en="Send"
+									data-es="Enviar" disabled />
+								</li>
+								<li>
+									<input type="reset"
+									value="Reset"
+									data-en="Reset"
+									data-es="Restaurar" />
+								</li>
 							</ul>
 						</div>
 					</div>
@@ -211,6 +244,7 @@
 			<script src="../assets/js/util.js"></script>
 			<script src="../assets/js/main.js"></script>
 			<script src="../assets/js/language.js"></script>
+			<script src="../assets/js/checklist.js"></script>
 
 	</body>
 </html>
